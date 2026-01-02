@@ -1,0 +1,16 @@
+services:
+  minecraft-geyser:
+    image: 05jchambers/legendary-minecraft-geyser-floodgate:latest
+    container_name: minecraft-geyser
+    ports:
+      - "25565:25565"         # Java Edition (TCP)
+      - "19132:19132"         # Bedrock (TCP, some tooling expects it)
+      - "19132:19132/udp"     # Bedrock (UDP, required)
+    volumes:
+      - minecraft-test:/minecraft
+    restart: unless-stopped
+
+volumes:
+  minecraft-test:
+    external: true                  # don’t create a new one
+    name: minecraft-test
